@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MY LOVE FLOW v3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:radial-gradient(circle at top,#1a0015,#000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* HEARTS BACKGROUND */
+.heart{
+position:absolute;
+color:#ff3b8d;
+animation:floatUp 6s linear infinite;
+opacity:0.3;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) scale(0.5);opacity:0}
+50%{opacity:0.6}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+/* LOGIN */
+.card{
+background:rgba(255,255,255,0.06);
+padding:30px;
+border-radius:20px;
+backdrop-filter:blur(25px);
+border:1px solid rgba(255,255,255,0.15);
+text-align:center;
+width:90%;
+max-width:380px;
+box-shadow:0 0 30px rgba(255,0,120,0.2);
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+input{
+width:80%;
+padding:12px;
+border-radius:12px;
+border:none;
+text-align:center;
+margin-top:10px;
+outline:none;
+}
+
+button{
+margin-top:20px;
+padding:10px 18px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#ff2d75,#6a00ff);
+color:white;
+cursor:pointer;
+transition:0.3s;
+display:block;
+margin-left:auto;
+margin-right:auto;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* PAGES CENTER FIX */
+.page{
+display:none;
+width:100%;
+height:100vh;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+animation:fade 0.8s ease;
+}
+
+.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translate(-50%,-45%)}
+to{opacity:1;transform:translate(-50%,-50%)}
+}
+
+/* TEXT */
+#msg{
+font-size:20px;
+min-height:60px;
+margin-bottom:15px;
+text-shadow:0 0 10px #ff2d75;
+}
+
+.bigCounter{
+font-size:32px;
+margin-top:20px;
+color:#ffb3d9;
+text-shadow:0 0 10px #ff2d75;
+}
+
+/* LOVE */
+#love{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+}
+
+.lovePercent{
+font-size:45px;
+font-weight:bold;
+color:#ff4da6;
+text-shadow:0 0 20px #ff2d75;
+}
+
+#inf{
+font-size:90px;
+opacity:0;
+transition:1s;
+color:#ff2d75;
+text-shadow:0 0 25px #ff2d75;
+}
+
+/* FINAL */
+#final{
+font-size:18px;
+line-height:2;
+text-shadow:0 0 8px rgba(255,255,255,0.2);
+max-width:90%;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+<h2>🌹 ادخل إلى عالمي</h2>
+<input id="pass" placeholder="كلمة المرور">
+<button onclick="start()">دخول</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div id="msg"></div>
+<button id="nextBtn" style="display:none" onclick="goCounter()">نكمل 💞</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>💞 من يوم ما عرفتك</h2>
+<div class="bigCounter" id="counter"></div>
+<button onclick="goLove()">تعرفي بحبك قد إيه</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div id="love">
+<div id="inf">∞</div>
+<div class="lovePercent" id="loveText"></div>
+</div>
+<button onclick="goFinal()">الرسالة الأخيرة</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div id="final"></div>
+</div>
+
+<script>
+
+/* HEARTS */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+hearts();
+
+/* PAGE SWITCH */
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* LOGIN */
+function start(){
+let p=document.getElementById("pass").value.trim().toLowerCase();
+
+if(p==="love"){
+document.getElementById("login").style.display="none";
+show("page1");
+startMessages();
+}
+else alert("كلمة المرور: love");
+}
+
+/* MESSAGES */
+let msgs=[
+"❤️ أنتِ مش مجرد حب… أنتِ حياة",
+"💌 وجودك بيغيّر كل حاجة",
+"✨ فيكي حاجة مش شبه أي حد",
+"💖 إنتِ الأمان الحقيقي",
+"❤️ هفضل أحبك مهما حصل"
+];
+
+let i=0;
+
+function startMessages(){
+let m=document.getElementById("msg");
+
+let t=setInterval(()=>{
+m.innerHTML=msgs[i];
+i++;
+
+if(i>=msgs.length){
+clearInterval(t);
+document.getElementById("nextBtn").style.display="block";
+}
+
+},1800);
+}
+
+/* COUNTER */
+function goCounter(){
+show("page2");
+
+let start=new Date("2026-02-05");
+
+setInterval(()=>{
+let now=new Date();
+let diff=now-start;
+
+let d=Math.floor(diff/86400000);
+let h=Math.floor(diff/3600000)%24;
+let m=Math.floor(diff/60000)%60;
+let s=Math.floor(diff/1000)%60;
+
+document.getElementById("counter").innerHTML=
+`${d} يوم : ${h} ساعة : ${m} دقيقة : ${s} ثانية`;
+
+},1000);
+}
+
+/* LOVE */
+function goLove(){
+show("page3");
+
+let box=document.getElementById("loveText");
+let inf=document.getElementById("inf");
+
+let v=0;
+
+let t=setInterval(()=>{
+v++;
+box.innerHTML=`❤️ ${v}% حب غير قابل للقياس`;
+
+if(v>=100){
+clearInterval(t);
+inf.style.opacity="1";
+box.innerHTML="❤️ ده مش رقم… ده إحساس مالوش نهاية";
+}
+
+},25);
+}
+
+/* FINAL */
+function goFinal(){
+show("page4");
+
+let text="أنا آسف… لو جرحتك في يوم، بس صدقيني إنتِ أجمل حاجة حصلتلي ❤️";
+let el=document.getElementById("final");
+
+let i=0;
+
+let t=setInterval(()=>{
+el.innerHTML+=text[i];
+i++;
+if(i>=text.length) clearInterval(t);
+},45);
+}
+
+</script>
+
+</body>
+</html>
